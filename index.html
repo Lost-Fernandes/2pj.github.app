@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrossel com Imagens - Demo</title>
+
+  <!-- Fonte Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: rgba(255,255,255,0.02);
+      --text: #e6eef8;
+      --accent: #7dd3fc;
+      --gap: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:linear-gradient(180deg,var(--bg),#091022);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    .card{
+      width:100%;
+      max-width:1100px;
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 12px 40px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    header h1{margin:0;font-size:20px}
+    header p{margin:0;opacity:0.85;font-size:13px}
+
+    /* viewport */
+    .viewport{
+      overflow:hidden;
+      border-radius:10px;
+      padding:10px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* strip e itens */
+    .strip{
+      display:flex;
+      gap:var(--gap);
+      align-items:stretch;
+      /* animation aplicada via classe JS/CSS abaixo */
+    }
+
+    .item{
+      min-width:260px;
+      max-width:300px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.10));
+      border-radius:10px;
+      overflow:hidden;
+      flex-shrink:0;
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.25);
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .item img{
+      display:block;
+      width:100%;
+      height:170px;
+      object-fit:cover;
+      background:#111827;
+    }
+
+    .meta{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      flex:1;
+    }
+
+    .meta h3{margin:0;font-size:16px;color:var(--accent)}
+    .meta p{margin:0;font-size:13px;opacity:0.92}
+
+    /* keyframes e utilitários de animação */
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); } /* -50% porque repeatamos o conteúdo */
+    }
+    .animate-scroll {
+      animation: scroll-left linear infinite;
+      animation-duration: 16s;
+      will-change: transform;
+    }
+
+    /* controles */
+    .controls{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn:active{transform:translateY(1px)}
+    .speed-display{font-size:13px;opacity:0.9;padding-left:6px}
+
+    /* acessibilidade: foco */
+    .btn:focus{outline:2px solid rgba(125,211,252,0.18); outline-offset:3px}
+
+    /* responsivo */
+    @media (max-width:900px){
+      .item{min-width:220px}
+      .item img{height:150px}
+    }
+    @media (max-width:520px){
+      .item{min-width:180px}
+      .item img{height:120px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Carrossel de produtos">
+    <header>
+      <div>
+        <h1>Carrossel com Imagens</h1>
+        <p>Passe o mouse sobre a faixa para pausar. Use os controles para ajustar velocidade.</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700;color:var(--accent)">Demo · 2025</div>
+      </div>
+    </header>
+
+    <div class="viewport" id="viewport" aria-live="polite">
+      <!-- strip: o conteúdo será duplicado para loop suave -->
+      <div class="strip animate-scroll" id="strip" style="animation-duration:16s">
+        <!-- ITEM 1 -->
+        <article class="item" tabindex="0" role="group" aria-label="Produto A">
+          <img src="/mnt/data/carrossel_images/img1.png" alt="Produto A - imagem">
+          <div class="meta">
+            <h3>Produto A</h3>
+            <p>Descrição curta do Produto A. Excelente qualidade para uso diário.</p>
+          </div>
+        </article>
+
+        <!-- ITEM 2 -->
+        <article class="item" tabindex="0" role="group" aria-label="Serviço B">
+          <img src="/mnt/data/carrossel_images/img2.png" alt="Serviço B - imagem">
+          <div class="meta">
+            <h3>Serviço B</h3>
+            <p>Serviço rápido e confiável para seu negócio. Saiba mais ao clicar.</p>
+          </div>
+        </article>
+
+        <!-- ITEM 3 -->
+        <article class="item" tabindex="0" role="group" aria-label="Promoção D">
+          <img src="/mnt/data/carrossel_images/img3.png" alt="Promoção D - imagem">
+          <div class="meta">
+            <h3>Promoção D</h3>
+            <p>Oferta por tempo limitado. Aproveite descontos especiais.</p>
+          </div>
+        </article>
+
+        <!-- Repetição dos mesmos itens para criar loop contínuo -->
+        <article class="item" tabindex="0" role="group" aria-label="Produto A (repete)">
+          <img src="/mnt/data/carrossel_images/img1.png" alt="Produto A - imagem">
+          <div class="meta">
+            <h3>Produto A</h3>
+            <p>Descrição curta do Produto A. Excelente qualidade para uso diário.</p>
+          </div>
+        </article>
+
+        <article class="item" tabindex="0" role="group" aria-label="Serviço B (repete)">
+          <img src="/mnt/data/carrossel_images/img2.png" alt="Serviço B - imagem">
+          <div class="meta">
+            <h3>Serviço B</h3>
+            <p>Serviço rápido e confiável para seu negócio. Saiba mais ao clicar.</p>
+          </div>
+        </article>
+
+        <article class="item" tabindex="0" role="group" aria-label="Promoção D (repete)">
+          <img src="/mnt/data/carrossel_images/img3.png" alt="Promoção D - imagem">
+          <div class="meta">
+            <h3>Promoção D</h3>
+            <p>Oferta por tempo limitado. Aproveite descontos especiais.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button class="btn" id="btn-slower" title="Diminuir velocidade">Mais devagar</button>
+      <button class="btn" id="btn-faster" title="Aumentar velocidade">Mais rápido</button>
+      <button class="btn" id="btn-pause" title="Pausar animação">Pausar</button>
+      <button class="btn" id="btn-resume" title="Retomar animação">Retomar</button>
+      <div class="speed-display" id="speed-display">Duração: <strong id="duration-value">16</strong>s</div>
+    </div>
+  </div>
+
+  <script>
+    // Elementos
+    const strip = document.getElementById('strip');
+    const viewport = document.getElementById('viewport');
+    const btnSlower = document.getElementById('btn-slower');
+    const btnFaster = document.getElementById('btn-faster');
+    const btnPause = document.getElementById('btn-pause');
+    const btnResume = document.getElementById('btn-resume');
+    const durationValue = document.getElementById('duration-value');
+
+    // Função utilitária para obter duração atual (em segundos)
+    function getDuration() {
+      const style = window.getComputedStyle(strip);
+      const raw = style.animationDuration || '16s';
+      return parseFloat(raw);
+    }
+
+    // Atualiza exibição da duração
+    function updateDurationDisplay() {
+      durationValue.textContent = getDuration();
+    }
+
+    // Ajusta duração (aumenta = mais lento, diminui = mais rápido)
+    function changeDuration(delta) {
+      const cur = getDuration();
+      let next = Math.round((cur + delta) * 10) / 10; // 1 decimal
+      if (next < 4) next = 4; // duração mínima (mais rápido)
+      if (next > 120) next = 120; // duração máxima (muito lento)
+      strip.style.animationDuration = next + 's';
+      updateDurationDisplay();
+    }
+
+    // Eventos de controles
+    btnSlower.addEventListener('click', () => changeDuration(3));
+    btnFaster.addEventListener('click', () => changeDuration(-3));
+    btnPause.addEventListener('click', () => {
+      strip.style.animationPlayState = 'paused';
+    });
+    btnResume.addEventListener('click', () => {
+      strip.style.animationPlayState = 'running';
+    });
+
+    // Pausa/resume ao passar o mouse / tocar
+    viewport.addEventListener('mouseenter', () => strip.style.animationPlayState = 'paused');
+    viewport.addEventListener('mouseleave', () => strip.style.animationPlayState = 'running');
+
+    // Pausa ao tocar (mobile) - primeiro toque pausa, segundo retoma
+    let touchPaused = false;
+    viewport.addEventListener('touchstart', (e) => {
+      // impedir gesto de scroll quando quiser interagir (apenas quando necessário)
+      // e.preventDefault();
+      touchPaused = !touchPaused;
+      strip.style.animationPlayState = touchPaused ? 'paused' : 'running';
+    });
+
+    // Tecla espaço alterna pausa/retomar (acessibilidade)
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        strip.style.animationPlayState = (strip.style.animationPlayState === 'paused') ? 'running' : 'paused';
+      }
+    });
+
+    // Inicializa exibição
+    updateDurationDisplay();
+
+    // Observador de redimensionamento: se o conteúdo visual ficar muito curto, aumente a duração levemente
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        // recalcula duração para suavizar caso a largura mude bastante (opcional)
+        const width = viewport.clientWidth;
+        // ajusta duração proporcionalmente (heurística simples)
+        const base = 16;
+        const next = Math.min(60, Math.max(8, Math.round((base * (width / 800)) * 10) / 10));
+        strip.style.animationDuration = next + 's';
+        updateDurationDisplay();
+      }, 200);
+    });
+
+  </script>
+</body>
+</html>
